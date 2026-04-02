@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você ❤️</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card-container {
+            position: relative;
+            width: 420px;
+            height: 420px;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #btn-start {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            z-index: 20;
+        }
+
+        #love-message {
+            position: absolute;
+            top: 50px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff4757;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.8s ease;
+        }
+
+        .block.heart {
+            width: 25px; 
+            height: 25px;
+            position: absolute;
+            background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        .animate-heart {
+            animation: sproutIn 1.2s ease-out forwards;
+        }
+
+        @keyframes sproutIn {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .hidden { display: none !important; }
+        .show-msg { opacity: 1 !important; transform: translateY(0) !important; }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="card">
+        <button id="btn-start">Clique aqui ❤️</button>
+        <div id="love-message">Eu amo você!</div>
+        <div id="heart-container"></div>
+    </div>
+
+<script>
+    const btn = document.getElementById('btn-start');
+    const msg = document.getElementById('love-message');
+    const container = document.getElementById('heart-container');
+    const card = document.getElementById('card');
+
+    btn.addEventListener('click', () => {
+        btn.classList.add('hidden');
+        msg.classList.add('show-msg');
+
+        const points = [];
+        // Equação do coração
+        for (let t = 0; t <= 2 * Math.PI; t += 0.15) {
+            const x = 12 * Math.pow(Math.sin(t), 3);
+            const y = -(10 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            points.push({ x: x * 12 + 210, y: y * 12 + 210 });
+        }
+
+        setTimeout(() => {
+            points.forEach((p, i) => {
+                const h = document.createElement('div');
+                h.className = 'block heart animate-heart';
+                h.style.left = p.x + 'px';
+                h.style.top = p.y + 'px';
+                h.style.animationDelay = `${i * 0.05}s`;
+                container.appendChild(h);
+            });
+
+            setTimeout(() => {
+                card.style.animation = 'pulse 2s infinite ease-in-out';
+            }, points.length * 50 + 1000);
+        }, 500);
+    });
+</script>
+</body>
+</html>
